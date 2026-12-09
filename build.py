@@ -60,7 +60,9 @@ if whatsapp:
     source = source.replace("<!-- CONTACT_FORM -->", form)
 
 if call or chat:
-    source = source.replace("</body>", f'<nav class="mobile-contact" aria-label="Hızlı iletişim">{call}{chat}</nav>\n</body>')
+    mobile_contact = f'<nav class="mobile-contact" aria-label="Hızlı iletişim">{call}{chat}</nav>'
+    source = source.replace("</body>", f"{mobile_contact}\n</body>")
+    guide = guide.replace("<!-- MOBILE_CONTACT -->", mobile_contact)
 
 schema_pattern = r'(<script type="application/ld\+json">)\s*(.*?)\s*(</script>)'
 schema = json.loads(re.search(schema_pattern, source, re.S)[2])

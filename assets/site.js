@@ -43,3 +43,28 @@ if (form) {
     window.location.assign(url);
   });
 }
+
+const menuToggle = document.querySelector('.menu-toggle');
+const mainMenu = document.querySelector('#ana-menu');
+
+if (menuToggle && mainMenu) {
+  menuToggle.hidden = false;
+
+  menuToggle.addEventListener('click', () => {
+    const expanded = menuToggle.getAttribute('aria-expanded') === 'true';
+    menuToggle.setAttribute('aria-expanded', String(!expanded));
+  });
+
+  for (const link of mainMenu.querySelectorAll('a')) {
+    link.addEventListener('click', () => {
+      menuToggle.setAttribute('aria-expanded', 'false');
+    });
+  }
+
+  menuToggle.closest('header').addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') {
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.focus();
+    }
+  });
+}
