@@ -39,7 +39,6 @@ header_call = call.replace('button phone-number', 'button small phone-number')
 source = source.replace("<!-- HEADER_PHONE -->", header_call or '<a class="button small" href="#iletisim">Ücretsiz keşif</a>')
 guide = (root / "boya-badana.html").read_text(encoding="utf-8")
 guide = guide.replace("<!-- HEADER_PHONE -->", header_call or '<a class="button small" href="./#iletisim">Ücretsiz keşif</a>')
-(site / "boya-badana.html").write_text(guide, encoding="utf-8")
 chat = f'<a class="button whatsapp" href="https://wa.me/{whatsapp}">{icon("chat")} WhatsApp</a>' if whatsapp else ""
 hero_call = call.replace('button phone-number', 'button phone-inline phone-number')
 source = source.replace("<!-- HERO_CONTACT -->", f"{hero_call}{chat}")
@@ -72,13 +71,21 @@ if public_url:
     schema["url"] = homepage
     sitemap_url = f"{public_url}/sitemap.xml"
     safe_url = html.escape(homepage, quote=True)
-    metadata = [
-        f'<link rel="canonical" href="{safe_url}">',
-        f'<meta property="og:url" content="{safe_url}">',
-    ]
-    if (site / "assets/interior.webp").exists():
-        metadata.append(f'<meta property="og:image" content="{safe_url}assets/interior.webp">')
-    source = source.replace("<!-- PUBLIC_URL_METADATA -->", "\n".join(metadata))
+    def share_metadata(page_url):
+        return "\n".join([
+            f'<link rel="canonical" href="{page_url}">',
+            f'<meta property="og:url" content="{page_url}">',
+            '<meta property="og:site_name" content="İstanbul Boya Badana">',
+            f'<meta property="og:image" content="{safe_url}assets/paylasim.jpg">',
+            '<meta property="og:image:type" content="image/jpeg">',
+            '<meta property="og:image:width" content="1200">',
+            '<meta property="og:image:height" content="630">',
+            '<meta property="og:image:alt" content="Emrah Aydın, İstanbul boya badana ve ücretsiz yerinde keşif. Örnek salon görseli.">',
+            '<meta name="twitter:card" content="summary_large_image">',
+        ])
+
+    source = source.replace("<!-- PUBLIC_URL_METADATA -->", share_metadata(safe_url))
+    guide = guide.replace("<!-- PUBLIC_URL_METADATA -->", share_metadata(f"{safe_url}boya-badana.html"))
     (site / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{safe_url}</loc></url><url><loc>{safe_url}boya-badana.html</loc></url></urlset>\n',
@@ -99,5 +106,6 @@ if not call and not chat:
     source = source.replace("İlçeni ve yaptırmak istediğin işi paylaş. Varsa fotoğrafları WhatsApp üzerinden ekleyebilirsin.", "Keşifte yapılacak işi, kullanılacak malzemeleri ve tahmini süreyi birlikte konuşalım.")
 elif not chat:
     source = source.replace(" Varsa fotoğrafları WhatsApp üzerinden ekleyebilirsin.", "")
+(site / "boya-badana.html").write_text(guide, encoding="utf-8")
 (site / "index.html").write_text(source, encoding="utf-8")
 (site / ".nojekyll").touch()
