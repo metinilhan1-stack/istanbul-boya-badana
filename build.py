@@ -29,15 +29,27 @@ image = '<img src="assets/interior.webp" width="1200" height="800" alt="Açık r
 if (site / "assets/interior.webp").exists():
     source = source.replace("<!-- HERO_IMAGE -->", image)
 
-call = f'<a class="button" href="tel:+{phone}">Telefonla ara</a>' if phone else ""
-chat = f'<a class="button" href="https://wa.me/{whatsapp}">WhatsApp</a>' if whatsapp else ""
+def icon(name):
+    return f'<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#{name}"></use></svg>'
+
+
+display_phone = f"+{phone[:2]} {phone[2:5]} {phone[5:8]} {phone[8:10]} {phone[10:]}" if phone else ""
+call = f'<a class="button phone-number" href="tel:+{phone}">{icon("phone")} {display_phone}</a>' if phone else ""
+header_call = call.replace('button phone-number', 'button small phone-number')
+source = source.replace("<!-- HEADER_PHONE -->", header_call or '<a class="button small" href="#iletisim">Ücretsiz keşif</a>')
+guide = (root / "boya-badana.html").read_text(encoding="utf-8")
+guide = guide.replace("<!-- HEADER_PHONE -->", header_call or '<a class="button small" href="./#iletisim">Ücretsiz keşif</a>')
+(site / "boya-badana.html").write_text(guide, encoding="utf-8")
+chat = f'<a class="button whatsapp" href="https://wa.me/{whatsapp}">{icon("chat")} WhatsApp</a>' if whatsapp else ""
+hero_call = call.replace('button phone-number', 'button phone-inline phone-number')
+source = source.replace("<!-- HERO_CONTACT -->", f"{hero_call}{chat}")
 links = f'<div class="actions">{call}{chat}</div>' if call or chat else '<p class="actions">Keşif için iletişim bilgisi yakında burada paylaşılacak.</p>'
 source = source.replace("<!-- CONTACT_LINKS -->", links)
 
 if whatsapp:
     form = f"""
 <form id="kesif-formu" action="https://wa.me/{whatsapp}">
-<label>İlçe<input name="ilce" placeholder="Örn. Kadıköy" maxlength="60" required></label>
+<label>İlçe<input name="ilce" placeholder="Örn. Kağıthane" maxlength="60" required></label>
 <label>Hizmet<select name="hizmet" required>
 <option>Boya badana</option><option>Alçı ve yüzey hazırlığı</option><option>Dekorasyon</option><option>Birden fazla hizmet</option>
 </select></label>
@@ -69,7 +81,7 @@ if public_url:
     source = source.replace("<!-- PUBLIC_URL_METADATA -->", "\n".join(metadata))
     (site / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
-        f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{safe_url}</loc></url></urlset>\n',
+        f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{safe_url}</loc></url><url><loc>{safe_url}boya-badana.html</loc></url></urlset>\n',
         encoding="utf-8",
     )
     (site / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {sitemap_url}\n", encoding="utf-8")

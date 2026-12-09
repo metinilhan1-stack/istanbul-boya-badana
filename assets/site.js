@@ -9,6 +9,13 @@ if (form) {
     });
   }
 
+  for (const link of document.querySelectorAll('[data-district]')) {
+    link.addEventListener('click', () => {
+      form.elements.ilce.value = link.dataset.district;
+      form.elements.ilce.setCustomValidity('');
+    });
+  }
+
   form.addEventListener('submit', (event) => {
     event.preventDefault();
 
