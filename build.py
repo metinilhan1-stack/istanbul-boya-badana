@@ -1,4 +1,5 @@
 """Render the GitHub Pages site into _site using deployment settings."""
+import hashlib
 import html
 import json
 import os
@@ -108,6 +109,11 @@ if not call and not chat:
     source = source.replace("İlçeni ve yaptırmak istediğin işi paylaş. Varsa fotoğrafları WhatsApp üzerinden ekleyebilirsin.", "Keşifte yapılacak işi, kullanılacak malzemeleri ve tahmini süreyi birlikte konuşalım.")
 elif not chat:
     source = source.replace(" Varsa fotoğrafları WhatsApp üzerinden ekleyebilirsin.", "")
+for asset in ("assets/style.css", "assets/site.js"):
+    version = hashlib.sha256((site / asset).read_bytes()).hexdigest()[:12]
+    source = source.replace(f'"{asset}"', f'"{asset}?v={version}"')
+    guide = guide.replace(f'"{asset}"', f'"{asset}?v={version}"')
+
 (site / "boya-badana.html").write_text(guide, encoding="utf-8")
 (site / "index.html").write_text(source, encoding="utf-8")
 (site / ".nojekyll").touch()
