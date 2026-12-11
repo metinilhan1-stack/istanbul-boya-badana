@@ -1,4 +1,4 @@
-:root{color-scheme:light;--paper:#f8f4ec;--ink:#222d39;--muted:#4e5b68;--accent:#245986;--accent-hover:#19446b;--tint:#e9f1f8;--line:#cbd7e2;--serif:Georgia,'Times New Roman',serif}
+:root{color-scheme:light;--paper:#f7fafc;--ink:#222d39;--muted:#4e5b68;--accent:#245986;--accent-hover:#19446b;--tint:#e9f1f8;--line:#cbd7e2;--serif:Georgia,'Times New Roman',serif}
 *,*::before,*::after{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.6 system-ui,sans-serif}
 a{color:inherit;text-underline-offset:.25em}
@@ -31,7 +31,7 @@ h1 em{color:var(--accent);font-weight:400}
 .intro{max-width:46ch;margin-top:1.4rem}
 .actions{margin-top:1.6rem;gap:1rem;flex-wrap:wrap}
 .text-link{font-size:.9rem;font-weight:700}
-.hero-visual{position:relative;overflow:hidden;border-radius:9px;aspect-ratio:1.14;background:linear-gradient(130deg,#e2cdaf,#987155);isolation:isolate}
+.hero-visual{position:relative;overflow:hidden;border-radius:9px;aspect-ratio:1.14;background:linear-gradient(130deg,#dbe6ef,#9db3c9);isolation:isolate}
 .hero-visual img{height:100%;object-fit:cover}
 .visual-label{position:absolute;bottom:1rem;left:1rem;background:var(--paper);border-radius:6px;padding:.45rem .85rem;font-size:.83rem;font-weight:650}
 .visual-label span{font:1.6rem var(--serif);color:var(--accent);margin-right:.2rem}
@@ -39,7 +39,7 @@ h1 em{color:var(--accent);font-weight:400}
 .trust ul{display:flex;justify-content:space-between;gap:.45rem 1.4rem;flex-wrap:wrap;list-style:none;padding:1rem 0;font-size:.9rem;font-weight:650}
 .section{padding-block:clamp(3.2rem,7vw,6rem)}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.8rem}
-.card{display:flex;flex-direction:column;align-items:start;border:1px solid var(--line);background:#fffbf4;border-radius:14px;padding:1.4rem;box-shadow:0 1px 2px rgba(34,45,57,.05);transition:transform .22s ease,box-shadow .22s ease}
+.card{display:flex;flex-direction:column;align-items:start;border:1px solid var(--line);background:#ffffff;border-radius:14px;padding:1.4rem;box-shadow:0 1px 2px rgba(34,45,57,.05);transition:transform .22s ease,box-shadow .22s ease}
 .card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(34,45,57,.12)}
 .swatch{width:48px;height:38px;border-radius:5px;margin-bottom:1.35rem}
 .paint{background:#b86e51}.plaster{background:#d6b995}.decor{background:#7a7e66}
@@ -85,7 +85,7 @@ form .button{justify-self:start}
 .district-group a{display:inline-flex;align-items:center;min-height:44px;padding:.4rem .7rem;border:1px solid var(--line);border-radius:7px;background:#fcfdff;text-decoration:none;font-size:.88rem}
 .district-group a:hover{color:var(--accent);border-color:var(--accent);text-decoration:underline}
 .price-list{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin:1.75rem 0}
-.price-list div{padding:1.2rem;border:1px solid var(--line);border-radius:12px;background:#fffbf4;box-shadow:0 1px 2px rgba(34,45,57,.04);transition:transform .2s ease,box-shadow .2s ease}
+.price-list div{padding:1.2rem;border:1px solid var(--line);border-radius:12px;background:#ffffff;box-shadow:0 1px 2px rgba(34,45,57,.04);transition:transform .2s ease,box-shadow .2s ease}
 .price-list div:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(34,45,57,.1)}
 .price-list dt{font-weight:750;margin:0 0 .35rem}
 .price-list dd{margin:0;color:var(--muted)}
@@ -171,7 +171,7 @@ nav a[aria-current="page"]{color:var(--accent);font-weight:700}
 .gallery-dialog button{display:grid;place-items:center;width:40px;height:40px;border:0;border-radius:50%;background:#ffffff1a;color:#fff;cursor:pointer}
 .gallery-dialog button:hover{background:#ffffff33}
 .gallery-dialog .icon{width:18px;height:18px}
-.instagram-band{background:linear-gradient(135deg,#fdf2f8,#fff7ec)}
+.instagram-band{background:linear-gradient(135deg,#fdf2f8,#eef3f9)}
 .instagram-card{display:flex;align-items:center;gap:1.5rem 2rem;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:18px;padding:clamp(1.5rem,3vw,2.5rem);box-shadow:0 10px 34px rgba(188,24,136,.08)}
 .instagram-badge{display:grid;place-items:center;width:64px;height:64px;border-radius:18px;background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);color:#fff;flex:none}
 .instagram-badge .icon{width:30px;height:30px}
