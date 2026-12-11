@@ -68,3 +68,61 @@ if (menuToggle && mainMenu) {
     }
   });
 }
+
+for (const preview of document.querySelectorAll('[data-gallery-video]')) {
+  preview.addEventListener('click', (event) => {
+    event.preventDefault();
+    const video = document.createElement('video');
+    video.controls = true;
+    video.playsInline = true;
+    video.poster = preview.querySelector('img').src;
+    video.src = preview.href;
+    video.setAttribute('aria-label', preview.getAttribute('aria-label'));
+    preview.replaceWith(video);
+    video.focus();
+    video.play().catch(() => {});
+  });
+}
+
+const gallery = document.querySelector('.gallery-grid');
+const galleryDialog = document.querySelector('.gallery-dialog');
+
+if (gallery && galleryDialog) {
+  const controls = document.querySelector('.gallery-controls');
+  const [previous, next] = controls.querySelectorAll('button');
+  const firstCard = gallery.firstElementChild;
+
+  const updateControls = () => {
+    const remaining = gallery.scrollWidth - gallery.clientWidth - gallery.scrollLeft;
+    controls.hidden = gallery.scrollWidth <= gallery.clientWidth + 1;
+    previous.disabled = gallery.scrollLeft <= 1;
+    next.disabled = remaining <= 1;
+  };
+
+  if (firstCard?.nextElementSibling) {
+    for (const button of [previous, next]) {
+      button.addEventListener('click', () => {
+        const step = firstCard.nextElementSibling.offsetLeft - firstCard.offsetLeft;
+        const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+        gallery.scrollBy({ left: step * Number(button.dataset.galleryDirection), behavior });
+      });
+    }
+    gallery.addEventListener('scroll', updateControls, { passive: true });
+    window.addEventListener('resize', updateControls);
+    updateControls();
+  }
+
+  const enlargedPhoto = galleryDialog.querySelector('img');
+  for (const photo of gallery.querySelectorAll('.gallery-photo')) {
+    photo.addEventListener('click', (event) => {
+      if (typeof galleryDialog.showModal !== 'function' || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      enlargedPhoto.alt = photo.querySelector('img').alt;
+      enlargedPhoto.src = photo.href;
+      galleryDialog.showModal();
+    });
+  }
+  galleryDialog.addEventListener('click', (event) => {
+    if (event.target === galleryDialog) galleryDialog.close();
+  });
+}
