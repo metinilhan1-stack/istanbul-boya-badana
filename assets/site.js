@@ -91,12 +91,17 @@ if (gallery && galleryDialog) {
   const controls = document.querySelector('.gallery-controls');
   const [previous, next] = controls.querySelectorAll('button');
   const firstCard = gallery.firstElementChild;
+  const progress = document.querySelector('.gallery-progress span');
 
   const updateControls = () => {
     const remaining = gallery.scrollWidth - gallery.clientWidth - gallery.scrollLeft;
     controls.hidden = gallery.scrollWidth <= gallery.clientWidth + 1;
     previous.disabled = gallery.scrollLeft <= 1;
     next.disabled = remaining <= 1;
+    if (progress) {
+      const max = gallery.scrollWidth - gallery.clientWidth;
+      progress.style.transform = `scaleX(${max > 0 ? gallery.scrollLeft / max : 0})`;
+    }
   };
 
   if (firstCard?.nextElementSibling) {

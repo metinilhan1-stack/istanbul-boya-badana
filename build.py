@@ -45,6 +45,9 @@ hero_call = call.replace('button phone-number', 'button phone-inline phone-numbe
 source = source.replace("<!-- HERO_CONTACT -->", f"{hero_call}{chat}")
 links = f'<div class="actions">{call}{chat}</div>' if call or chat else '<p class="actions">Keşif için iletişim bilgisi yakında burada paylaşılacak.</p>'
 source = source.replace("<!-- CONTACT_LINKS -->", links)
+footer_contact = f'{call}{chat}' if call or chat else ''
+source = source.replace("<!-- FOOTER_CONTACT -->", footer_contact)
+guide = guide.replace("<!-- FOOTER_CONTACT -->", footer_contact)
 
 if whatsapp:
     form = f"""
